@@ -1,0 +1,26 @@
+{% extends "!theme/index.html" %}
+
+{% block extra_head %}
+    {{ super() }}
+    <style>
+        #tools { background: white; border-radius: 10px; margin-bottom: 2em; }
+        #tools h2 { padding: 20px 20px 0; margin: 0; }
+        #tools ul { list-style: none; margin: 0; padding: 8px 20px 14px; }
+        #tools li { display: grid; grid-template-columns: 7em 1fr; padding: 6px 0; }
+        #tools a { justify-self: start; align-self: start; font-weight: bold; }
+    </style>
+{% endblock %}
+
+{% block content %}
+    {% if page_name == "index" %}
+        <section id="tools" class="body">
+            <h2>Tools</h2>
+            <ul>
+            {% for name, url, description in TOOLS %}
+                <li><a href="{{ url|e }}">{{ name|e }}</a><span>{{ description|e }}</span></li>
+            {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+    {{ super() }}
+{% endblock %}
